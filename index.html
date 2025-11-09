@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ESI - Reserva y Relajación</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- CARD 1: Home -->
+    <section class="card home-card">
+      <div class="card-inner">
+        <h1 class="heading">Tómate 10 minutos para ti</h1>
+        <div class="home-buttons">
+          <button id="btnReserveMain" class="btn primary">Reservar ESI</button>
+          <button id="btnMyMoment" class="btn ghost">Mi Momento</button>
+          <button id="btnRelaxMain" class="btn secondary">Relájate ahora</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 2: Espacios ESI -->
+    <section class="card map-card" id="espaciosCard">
+      <div class="card-inner">
+        <h2>Espacios ESI</h2>
+        <input id="searchMall" type="search" placeholder="Buscar centro comercial (ej: Jockey Plaza)" />
+        <div id="mallList" class="list"></div>
+
+        <div class="reservation-panel">
+          <label class="muted">Centro seleccionado</label>
+          <input id="selectedCenter" readonly placeholder="Selecciona un centro..." />
+          <div class="row">
+            <input id="resDate" type="date" />
+            <input id="resTime" type="time" />
+            <select id="resDuration">
+              <option value="10">10 min</option>
+              <option value="20">20 min</option>
+              <option value="30">30 min</option>
+            </select>
+          </div>
+          <div class="row actions-row">
+            <button id="confirmReserve" class="btn primary small">Confirmar</button>
+            <button id="clearSelection" class="btn ghost small">Limpiar</button>
+            <button id="clearAll" class="btn danger small">Borrar todo</button>
+          </div>
+          <div class="reservas-list">
+            <h4>Mis reservas</h4>
+            <ul id="reservationsList" class="list small-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 3: ESI Play (solo por URL) -->
+    <section class="card play-card" id="playCard">
+      <div class="card-inner">
+        <h2>ESI Play</h2>
+        <p class="muted">Pega una URL (YouTube o archivo de audio) y reprodúcela aquí.</p>
+        <div class="row">
+          <input id="audioUrl" placeholder="Pegar URL directa de reproducción..." />
+          <button id="loadUrlBtn" class="btn ghost small">Cargar</button>
+        </div>
+
+        <div class="player">
+          <div class="big-circle">🌊</div>
+          <div id="nowTrack" class="now-track muted">Ninguna pista seleccionada</div>
+          <div id="playerFrame" class="player-frame"></div>
+          <div class="player-controls">
+            <button id="playBtn" class="btn small">▶️</button>
+            <button id="pauseBtn" class="btn small ghost">⏸</button>
+            <button id="stopBtn" class="btn small ghost">⏹</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 4: Perfil / Estado de ánimo -->
+    <section class="card mood-card" id="moodCard">
+      <div class="card-inner">
+        <h2>Hola, Ana</h2>
+        <p class="muted">¿Cómo te sientes hoy?</p>
+
+        <div class="emoji-row" id="emojiRow">
+          <button class="emoji" data-mood="1">😢</button>
+          <button class="emoji" data-mood="2">😕</button>
+          <button class="emoji" data-mood="3">😐</button>
+          <button class="emoji" data-mood="4">🙂</button>
+          <button class="emoji" data-mood="5">😌</button>
+        </div>
+
+        <input id="moodNote" placeholder="Escribe algo (opcional)..." />
+        <div class="row actions-row">
+          <button id="addMood" class="btn primary small">Agregar</button>
+          <button id="clearMood" class="btn ghost small">Borrar</button>
+        </div>
+
+        <div class="mood-history">
+          <h4>Historial</h4>
+          <ul id="moodList" class="list small-list"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
